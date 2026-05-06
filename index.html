@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dua App</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      width: min(520px, 90%);
+      padding: 32px;
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-size: 2rem;
+      letter-spacing: 0.05em;
+    }
+    p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin: 0 0 28px;
+      white-space: pre-wrap;
+    }
+    button {
+      background: #ffd700;
+      border: none;
+      color: #182848;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 14px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.18);
+    }
+    .source {
+      margin-top: 18px;
+      opacity: 0.8;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Dua App</h1>
+    <p id="duaText">Press the button to view a new dua.</p>
+    <div class="source" id="duaSource"></div>
+    <button id="newDuaButton">Show New Dua</button>
+  </div>
+
+  <script>
+    const duas = [
+      {
+        text: "رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنتَ السَّمِيعُ العَلِيمُ",
+        source: "Qur'an 2:127"
+      },
+      {
+        text: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+        source: "Qur'an 2:201"
+      },
+      {
+        text: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ...",
+        source: "Prophet Muhammad ﷺ"
+      },
+      {
+        text: "رَبِّ زِدْنِي عِلْماً",
+        source: "Qur'an 20:114"
+      },
+      {
+        text: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ...",
+        source: "Prophet Muhammad ﷺ"
+      }
+    ];
+
+    const duaText = document.getElementById('duaText');
+    const duaSource = document.getElementById('duaSource');
+    const button = document.getElementById('newDuaButton');
+
+    function showRandomDua() {
+      const randomIndex = Math.floor(Math.random() * duas.length);
+      const dua = duas[randomIndex];
+      duaText.textContent = dua.text;
+      duaSource.textContent = dua.source;
+    }
+
+    button.addEventListener('click', showRandomDua);
+    showRandomDua();
+  </script>
+</body>
+</html>
